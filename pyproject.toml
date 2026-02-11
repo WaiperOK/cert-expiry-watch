@@ -3,16 +3,41 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tls-expiry-report"
-version = "0.1.0"
-description = "Small CLI to report TLS certificate expiry dates for hosts."
+name = "cert-expiry-watch"
+version = "0.2.0"
+description = "Monitor TLS certificate expiry windows for one or many endpoints."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+authors = [{name = "Ruslan"}]
+keywords = ["cli", "python", "developer-tools"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
+]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/WaiperOK/cert-expiry-watch"
+Issues = "https://github.com/WaiperOK/cert-expiry-watch/issues"
+
 [project.scripts]
-tls-expiry-report = "tls_expiry_report.cli:main"
+cert-expiry-watch = "tls_expiry_report.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
